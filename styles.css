@@ -2,9 +2,10 @@
     box-sizing: border-box;
 }
 .body {
+    overflow-x: hidden;
     display: flex;
     flex-direction: column;
-    width: 100%;
+    max-width: 100%;
     min-height: 100vh;
     font-family: Arial, sans-serif;
     color: var(--text-color);
@@ -15,7 +16,7 @@
     min-height: 50px;
     justify-content: flex-start;
     align-items: center;
-    background-color: rgb(231, 161, 206);
+    background-color: beige;
 }
 .header-buttons {
     display: flex;
@@ -24,10 +25,14 @@
     gap: 20px;
 }
 .header-buttons a {
+    display: flex;
+    align-items: baseline;
     padding: 6px;
     color: white;
-    background-color: #f63900;
-    border: 3px solid #c6512d;
+    background-color: black;
+    border: 3px solid #ce0000;
+    border-radius: 10px;
+    text-decoration: none;
 }
 .main-description,
 .main-reviews,
@@ -44,6 +49,8 @@
     display: flex;
     font-size: 34px;
     margin-left: 30px;
+    overflow-wrap: break-word;
+    word-break: break-word;
 }
 .main-headline img {
     display: flex;
@@ -114,8 +121,8 @@
 .header-buttons a:hover {
     padding: 6px;
     color: black;
-    background-color: #d95b34;
-    border: 3px solid #e28164;
+    background-color: #ffffff;
+    border: 3px solid #000000;
     cursor: pointer;
 }
 .footer-buttons a:hover {
@@ -123,4 +130,55 @@
 }
 .footer-buttons a:hover .tg-circle {
     fill: tan;
+}
+
+/* Адаптация под мобильные экраны */
+@media (max-width: 600px) {
+    .header-container {
+        padding: 8px 12px;
+    }
+
+    .header-buttons {
+        margin-left: 0;
+        gap: 8px;
+        justify-content: flex-start;
+    }
+
+    .header-buttons a {
+        padding: 6px 8px;
+        font-size: 14px;
+        white-space: nowrap;
+    }
+
+    .main-headline {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 16px;
+        gap: 12px;
+    }
+
+    .main-headline p {
+        font-size: 22px;
+        margin: 0;
+    }
+
+    .main-headline img {
+        width: 100%;
+        max-width: 260px;
+        margin: 0;
+    }
+
+    .main-description p,
+    .main-reviews p,
+    .main-lessons p {
+        font-size: 24px;
+        text-align: center;
+        padding: 0 12px;
+    }
+
+    .footer-buttons {
+        gap: 20px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
 }
