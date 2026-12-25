@@ -21,33 +21,52 @@
 
     <div class="main-container">
         <main class="main">
+
             <div class="main-headline">
                 <p>Ваш индивидуальный репетитор с большим стажом</p>
                 <img src="/public/pen.jpg">
             </div>
+
             <div class="main-description" id="about">
                 <p>Обо мне</p>
             </div>
+
             <div class="main-reviews" id="reviews">
                 <p class="main-reviews-title">Отзывы</p>
-                <div class="main-reviews-list">
-                    <div class="review-card">
-                        <p class="review-text">«Отличный репетитор! Ребёнок начал понимать алгебру и перестал бояться контрольных.»</p>
-                        <p class="review-author">— Анна, мама ученика 8 класса</p>
+                <div class="reviews-carousel">
+                    <button type="button" class="carousel-btn prev" aria-label="Предыдущий отзыв">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <polyline points="15 18 9 12 15 6"></polyline>
+                        </svg>
+                    </button>
+                    <div class="reviews-viewport">
+                        <div class="main-reviews-list">
+                            <div class="review-card">
+                                <p class="review-text">«Отличный репетитор! Ребёнок начал понимать алгебру и перестал бояться контрольных.»</p>
+                                <p class="review-author">— Анна, мама ученика 8 класса</p>
+                            </div>
+                            <div class="review-card">
+                                <p class="review-text">«Подготовился к ОГЭ за полгода с тройки на уверенную четвёрку. Объясняет очень понятно.»</p>
+                                <p class="review-author">— Максим, 9 класс</p>
+                            </div>
+                            <div class="review-card">
+                                <p class="review-text">«Спокойная атмосфера на занятиях, всё по делу и без воды. Рекомендую!»</p>
+                                <p class="review-author">— Елена</p>
+                            </div>
+                        </div>
                     </div>
-                    <div class="review-card">
-                        <p class="review-text">«Подготовился к ОГЭ за полгода с тройки на уверенную четвёрку. Объясняет очень понятно.»</p>
-                        <p class="review-author">— Максим, 9 класс</p>
-                    </div>
-                    <div class="review-card">
-                        <p class="review-text">«Спокойная атмосфера на занятиях, всё по делу и без воды. Рекомендую!»</p>
-                        <p class="review-author">— Елена</p>
-                    </div>
+                    <button type="button" class="carousel-btn next" aria-label="Следующий отзыв">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <polyline points="9 18 15 12 9 6"></polyline>
+                        </svg>
+                    </button>
                 </div>
             </div>
+
             <div class="main-lessons" id="lessons">
                 <p>Как проходят занятия</p>
             </div>
+
         </main>
     </div>
         

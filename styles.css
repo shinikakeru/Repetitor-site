@@ -92,19 +92,77 @@
     margin: 0;
 }
 
+.reviews-carousel {
+    --card-width: 60%;
+    --card-gap: 20px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 0;
+}
+
+.reviews-viewport {
+    overflow: hidden;
+    width: 100%;
+    padding: 8px 0;
+}
+
 .main-reviews-list {
     display: flex;
     flex-direction: row;
-    gap: 16px;
+    gap: var(--card-gap);
     width: 100%;
-    max-width: 700px;
+    transition: transform 0.35s ease;
 }
 
 .review-card {
+    flex: 0 0 var(--card-width);
+    width: var(--card-width);
     background-color: white;
-    padding: 16px 20px;
+    padding: 20px 24px;
     border-radius: 10px;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.carousel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 2;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    border-radius: 50%;
+    border: 1px solid #c6512d;
+    background-color: #f63900;
+    color: white;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.carousel-btn svg {
+    display: block;
+    width: 16px;
+    height: 16px;
+}
+
+.carousel-btn:hover {
+    background-color: #ffffff;
+    color: black;
+    border-color: #000000;
+}
+
+.carousel-btn.prev {
+    left: 16px;
+}
+
+.carousel-btn.next {
+    right: 16px;
 }
 
 .review-text {
@@ -232,8 +290,27 @@
         padding-bottom: 20px;
     }
 
-    .main-reviews-list {
-        max-width: 100%;
+    .reviews-carousel {
+        --card-width: 100%;
+        --card-gap: 0px;
+        padding: 0 36px; /* место под стрелки по бокам */
+    }
+
+    .review-card {
+        padding: 14px 16px;
+    }
+
+    .carousel-btn {
+        width: 28px;
+        height: 28px;
+    }
+
+    .carousel-btn.prev {
+        left: 4px;
+    }
+
+    .carousel-btn.next {
+        right: 4px;
     }
 
     .footer-buttons {
