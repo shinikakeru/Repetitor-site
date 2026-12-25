@@ -39,6 +39,19 @@
     text-decoration: none;
 }
 
+/* Растягиваем контейнер между хедером и футером на всю доступную высоту */
+.main-container {
+    flex: 1 0 auto;
+    display: flex;
+    flex-direction: column;
+}
+
+.main {
+    flex: 1 0 auto;
+    display: flex;
+    flex-direction: column;
+}
+
 .main-description,
 .main-reviews,
 .main-lessons {
@@ -92,8 +105,17 @@
     margin: 0;
 }
 
+/* Пусть нижняя секция забирает остаток высоты, чтобы не было белой полосы */
+.main-lessons {
+    flex: 1 0 auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: blanchedalmond;
+}
+
 .reviews-carousel {
-    --card-width: 60%;
+    --card-width: 340px;
     --card-gap: 20px;
     position: relative;
     display: flex;
@@ -120,10 +142,13 @@
 .review-card {
     flex: 0 0 var(--card-width);
     width: var(--card-width);
+    min-height: 220px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
     background-color: white;
     padding: 20px 24px;
     border-radius: 10px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
 }
 
 .carousel-btn {
@@ -175,13 +200,6 @@
     color: #555;
     margin: 0;
     text-align: right;
-}
-
-.main-lessons {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background-color: blanchedalmond;
 }
 
 .main-lessons p {
@@ -289,14 +307,19 @@
     .main-reviews-title {
         padding-bottom: 20px;
     }
-
+    
     .reviews-carousel {
         --card-width: 100%;
-        --card-gap: 0px;
+        --card-gap: 30px;
         padding: 0 36px; /* место под стрелки по бокам */
     }
 
+    .main-reviews-list {
+        gap: 40px;
+    }
+
     .review-card {
+        min-height: 180px;
         padding: 14px 16px;
     }
 

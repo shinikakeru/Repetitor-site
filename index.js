@@ -19,65 +19,75 @@ const prevBtn = document.querySelector('.carousel-btn.prev');
 const nextBtn = document.querySelector('.carousel-btn.next');
 
 if (viewport && track && prevBtn && nextBtn) {
-    const originalCards = Array.from(track.children);
-    const total = originalCards.length;
+    const baseCards = Array.from(track.children);
+    const baseCount = baseCards.length;
+    const DURATION = 350;
 
-    if (total > 1) {
-        const firstClone = originalCards[0].cloneNode(true);
-        const lastClone = originalCards[total - 1].cloneNode(true);
+    if (baseCount > 1) {
+        const copies = 3;
+        for (let i = 1; i < copies; i += 1) {
+            baseCards.forEach((card) => {
+                track.appendChild(card.cloneNode(true));
+            });
+        }
 
-        track.appendChild(firstClone);
-        track.insertBefore(lastClone, originalCards[0]);
-
-        let currentIndex = 1;
+        const totalCards = track.children.length;
+        // Начинаем с первого отзыва центральной копии
+        let currentIndex = baseCount;
         let isAnimating = false;
 
-        const getStepAndOffset = () => {
-            const card = track.querySelector('.review-card');
-            const cardWidth = card.getBoundingClientRect().width;
-            const gap = parseFloat(getComputedStyle(card).marginRight) || 0;
+        const getMetrics = () => {
+            const firstCard = track.querySelector('.review-card');
+            if (!firstCard) return { step: 0, centerOffset: 0 };
+            const cardWidth = firstCard.getBoundingClientRect().width;
+            const gap = parseFloat(getComputedStyle(track).gap) || 0;
             const step = cardWidth + gap;
             const centerOffset = (viewport.clientWidth - cardWidth) / 2;
             return { step, centerOffset };
         };
 
-        const setPosition = (animate = true) => {
-            const { step, centerOffset } = getStepAndOffset();
-            const translateX = centerOffset - currentIndex * step;
-            track.style.transition = animate ? 'transform 0.35s ease' : 'none';
-            track.style.transform = `translateX(${translateX}px)`;
+        const applyPosition = (animate = false) => {
+            const { step, centerOffset } = getMetrics();
+            const x = centerOffset - currentIndex * step;
+            track.style.transition = animate ? `transform ${DURATION}ms ease` : 'none';
+            track.style.transform = `translateX(${x}px)`;
         };
 
-        setPosition(false);
+        const normalizeIndexIfNeeded = () => {
+            if (currentIndex >= totalCards - baseCount) {
+                currentIndex -= baseCount;
+                applyPosition(false);
+            } else if (currentIndex < baseCount) {
+                currentIndex += baseCount;
+                applyPosition(false);
+            }
+        };
 
-        nextBtn.addEventListener('click', () => {
+        applyPosition(false);
+
+        const goTo = (delta) => {
             if (isAnimating) return;
             isAnimating = true;
-            currentIndex += 1;
-            setPosition(true);
-        });
+            currentIndex += delta;
+            applyPosition(true);
+        };
 
-        prevBtn.addEventListener('click', () => {
-            if (isAnimating) return;
-            isAnimating = true;
-            currentIndex -= 1;
-            setPosition(true);
-        });
+        // Вправо (>) -> следующий отзыв по порядку
+        nextBtn.addEventListener('click', () => goTo(1));
+
+        // Влево (<) -> предыдущий отзыв по порядку
+        prevBtn.addEventListener('click', () => goTo(-1));
 
         track.addEventListener('transitionend', (event) => {
-            if (event.propertyName !== 'transform') return;
-            if (currentIndex === total + 1) {
-                currentIndex = 1;
-                setPosition(false);
-            } else if (currentIndex === 0) {
-                currentIndex = total;
-                setPosition(false);
-            }
+            if (event.propertyName !== 'transform' || !isAnimating) return;
+            normalizeIndexIfNeeded();
             isAnimating = false;
         });
 
         window.addEventListener('resize', () => {
-            setPosition(false);
+            requestAnimationFrame(() => {
+                applyPosition(false);
+            });
         });
     }
 }
