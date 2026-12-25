@@ -49,5 +49,30 @@
 }
 .footer-buttons {
     display: flex;
+    align-items: center;
     gap: 50px;
+}
+.footer-buttons a {
+    display: inline-flex;
+    align-items: center;
+    color: black;
+    text-decoration:none;
+}
+.footer-buttons a p {
+    margin: 0;
+}
+.tg-icon {
+    margin-left: 5px;
+    height: 2em;
+    width: auto;
+    display: block;
+}
+.tg-circle {
+    transition: fill 0.2s ease;
+}
+.footer-buttons a:hover {
+    color: tan;
+}
+.footer-buttons a:hover .tg-circle {
+    fill: tan;
 }
