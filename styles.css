@@ -19,6 +19,7 @@
     justify-content: flex-start;
     align-items: center;
     background-color: beige;
+    border-bottom: 2px solid black;
 }
 
 .header-buttons {
@@ -101,7 +102,6 @@
 
 .main-reviews-title {
     font-size: 34px;
-    padding-bottom: 20px;
     margin: 0;
 }
 
@@ -128,7 +128,7 @@
 .reviews-viewport {
     overflow: hidden;
     width: 100%;
-    padding: 8px 0;
+    padding: 10px 0;
 }
 
 .main-reviews-list {
@@ -214,6 +214,7 @@
     align-items: center;
     background-color: aqua;
     margin-top: auto;
+    border-top: 2px solid black;
 }
 
 .footer-buttons {
@@ -274,7 +275,7 @@
 
     .header-buttons a {
         padding: 6px 8px;
-        font-size: 14px;
+        font-size: 10px;
         white-space: nowrap;
     }
 
@@ -302,10 +303,6 @@
         font-size: 24px;
         text-align: center;
         padding: 0 12px;
-    }
-
-    .main-reviews-title {
-        padding-bottom: 20px;
     }
     
     .reviews-carousel {
