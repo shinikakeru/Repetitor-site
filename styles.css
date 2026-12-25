@@ -1,6 +1,7 @@
 * {
     box-sizing: border-box;
 }
+
 .body {
     overflow-x: hidden;
     display: flex;
@@ -11,6 +12,7 @@
     color: var(--text-color);
     margin: 0;
 }
+
 .header-container {
     display: flex;
     min-height: 50px;
@@ -18,12 +20,14 @@
     align-items: center;
     background-color: beige;
 }
+
 .header-buttons {
     display: flex;
     flex-wrap: wrap;
     margin-left: 20px;
     gap: 20px;
 }
+
 .header-buttons a {
     display: flex;
     align-items: baseline;
@@ -34,17 +38,20 @@
     border-radius: 10px;
     text-decoration: none;
 }
+
 .main-description,
 .main-reviews,
 .main-lessons {
     min-height: 200px;
 }
+
 .main-headline {
     display: flex;
     flex-direction: row;
     justify-content: space-between;
     background-color: #d5ac2d;
 }
+
 .main-headline p {
     display: flex;
     font-size: 34px;
@@ -52,41 +59,78 @@
     overflow-wrap: break-word;
     word-break: break-word;
 }
+
 .main-headline img {
     display: flex;
     width: 20%;
     margin: 20px 20px;
 }
+
 .main-description {
     display: flex;
     justify-content: center;
     align-items: center;
     background-color: #d2b253;
 }
+
 .main-description p {
     font-size: 34px;
     margin: 0;
 }
+
 .main-reviews {
     display: flex;
-    justify-content: center;
+    flex-direction: column;
     align-items: center;
     background-color: bisque;
+    padding: 20px 0px;
 }
-.main-reviews p {
+
+.main-reviews-title {
     font-size: 34px;
+    padding-bottom: 20px;
     margin: 0;
 }
+
+.main-reviews-list {
+    display: flex;
+    flex-direction: row;
+    gap: 16px;
+    width: 100%;
+    max-width: 700px;
+}
+
+.review-card {
+    background-color: white;
+    padding: 16px 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.review-text {
+    font-size: 16px;
+    margin: 0 0 8px 0;
+}
+
+.review-author {
+    font-size: 14px;
+    color: #555;
+    margin: 0;
+    text-align: right;
+}
+
 .main-lessons {
     display: flex;
     justify-content: center;
     align-items: center;
     background-color: blanchedalmond;
 }
+
 .main-lessons p {
     font-size: 34px;
     margin: 0;
 }
+
 .footer-container {
     display: flex;
     height: 50px;
@@ -95,29 +139,35 @@
     background-color: aqua;
     margin-top: auto;
 }
+
 .footer-buttons {
     display: flex;
     align-items: center;
     gap: 50px;
 }
+
 .footer-buttons a {
     display: inline-flex;
     align-items: center;
     color: black;
     text-decoration:none;
 }
+
 .footer-buttons a p {
     margin: 0px;
 }
+
 .tg-icon {
     margin-left: 5px;
     height: 2em;
     width: auto;
     display: block;
 }
+
 .tg-circle {
     transition: fill 0.2s ease;
 }
+
 .header-buttons a:hover {
     padding: 6px;
     color: black;
@@ -125,9 +175,11 @@
     border: 3px solid #000000;
     cursor: pointer;
 }
+
 .footer-buttons a:hover {
     color: tan;
 }
+
 .footer-buttons a:hover .tg-circle {
     fill: tan;
 }
@@ -169,11 +221,19 @@
     }
 
     .main-description p,
-    .main-reviews p,
+    .main-reviews-title,
     .main-lessons p {
         font-size: 24px;
         text-align: center;
         padding: 0 12px;
+    }
+
+    .main-reviews-title {
+        padding-bottom: 20px;
+    }
+
+    .main-reviews-list {
+        max-width: 100%;
     }
 
     .footer-buttons {
