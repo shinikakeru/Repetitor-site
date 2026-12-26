@@ -333,14 +333,14 @@ html::-webkit-scrollbar {
     padding: 6px;
     color: black;
     background-color: #ffffff;
-    border: 3px solid #000000;
+    border-color: #000000;
     cursor: pointer;
 }
 
 .header-number a:hover {
     color: black;
     background-color: #ffffff;
-    border: 3px solid #000000;
+    border-color: #000000;
     cursor: pointer;
 }
 
