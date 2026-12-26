@@ -91,3 +91,20 @@ if (viewport && track && prevBtn && nextBtn) {
         });
     }
 }
+
+const header = document.querySelector('.header');
+const burgerBtn = document.querySelector('.burger-btn');
+
+if (header && burgerBtn) {
+    burgerBtn.addEventListener('click', () => {
+        const isOpen = header.classList.toggle('is-open');
+        burgerBtn.setAttribute('aria-expanded', String(isOpen));
+    });
+
+    header.querySelectorAll('.header-buttons a').forEach((link) => {
+        link.addEventListener('click', () => {
+            header.classList.remove('is-open');
+            burgerBtn.setAttribute('aria-expanded', 'false');
+        });
+    });
+}
